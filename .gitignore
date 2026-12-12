@@ -1,0 +1,11 @@
+.DS_Store
+*.log
+node_modules/
+release/*.apk
+bridge/.agy-remote-token
+bridge/.superpowers/
+android/.gradle/
+android/.kotlin/
+android/local.properties
+android/build/
+android/app/build/

@@ -1,0 +1,4 @@
+.agy-remote-token
+.superpowers/
+node_modules/
+*.log

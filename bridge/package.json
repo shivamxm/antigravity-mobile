@@ -1,0 +1,20 @@
+{
+  "name": "antigravity-remote",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local bridge that exposes a running Antigravity agent over HTTP",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node --experimental-sqlite src/index.js",
+    "start:lan": "node --experimental-sqlite src/index.js --lan",
+    "login": "node scripts/login.js",
+    "test": "node --experimental-sqlite --test \"test/**/*.test.js\"",
+    "e2e": "node --experimental-sqlite scripts/e2e.js"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

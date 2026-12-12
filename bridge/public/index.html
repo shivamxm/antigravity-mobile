@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Antigravity Remote</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="/icon.svg" alt="" class="brand-icon" />
+        <div>
+          <div class="brand-title">Antigravity Remote</div>
+          <div id="hubStatus" class="hub-status">Checking bridge…</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="refreshBtn" class="btn btn-ghost" type="button" title="Refresh">↻</button>
+        <button id="tokenBtn" class="btn btn-ghost" type="button">Token</button>
+        <button id="newTaskBtn" class="btn btn-primary" type="button">+ New</button>
+      </div>
+    </header>
+
+    <div id="banner" class="banner hidden" role="alert"></div>
+
+    <main class="layout">
+      <section id="listPane" class="pane list-pane">
+        <div class="pane-head">
+          <input
+            id="searchInput"
+            class="input"
+            type="search"
+            placeholder="Filter tasks…"
+            autocomplete="off"
+          />
+        </div>
+        <div id="taskList" class="task-list"></div>
+      </section>
+
+      <section id="detailPane" class="pane detail-pane empty-detail">
+        <div id="emptyState" class="empty-state">
+          <p>Select a conversation or start a new task.</p>
+        </div>
+
+        <div id="detailContent" class="detail-content hidden">
+          <div class="detail-header">
+            <button id="backBtn" class="btn btn-ghost mobile-only" type="button">← Tasks</button>
+            <div class="detail-meta">
+              <h1 id="detailTitle" class="detail-title"></h1>
+              <div id="detailSub" class="detail-sub"></div>
+            </div>
+            <span id="detailBadge" class="badge"></span>
+          </div>
+
+          <div class="tabs">
+            <button class="tab active" data-tab="transcript" type="button">Transcript</button>
+            <button class="tab" data-tab="artifacts" type="button">
+              Artifacts <span id="artifactCount" class="count-pill">0</span>
+            </button>
+          </div>
+
+          <div id="liveBar" class="live-bar hidden">
+            <div id="focusText" class="focus-text hidden"></div>
+            <div id="planChecklist" class="plan-list hidden"></div>
+          </div>
+
+          <div id="transcriptView" class="scroll-body"></div>
+          <div id="artifactsView" class="scroll-body hidden"></div>
+
+          <div id="pendingBox" class="pending-box hidden"></div>
+
+          <form id="replyForm" class="composer">
+            <textarea
+              id="replyInput"
+              class="input composer-input"
+              rows="2"
+              placeholder="Send a follow-up message…"
+            ></textarea>
+            <button id="sendBtn" class="btn btn-primary" type="submit">Send</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="tokenDialog" class="dialog">
+      <form method="dialog" id="tokenForm" class="dialog-card">
+        <h2>Bridge Token</h2>
+        <p class="muted">
+          Paste the bearer token from <code>.agy-remote-token</code> (saved only in this browser).
+        </p>
+        <input
+          id="tokenInput"
+          class="input"
+          type="password"
+          placeholder="Bearer token"
+          autocomplete="off"
+        />
+        <div id="pairSection" class="pair-section hidden">
+          <div class="pair-title">Scan from Android App</div>
+          <img id="pairQr" class="pair-qr" alt="Pairing QR Code" />
+          <div id="pairUrlText" class="muted"></div>
+        </div>
+        <div class="dialog-actions">
+          <button id="clearTokenBtn" class="btn btn-ghost" type="button">Clear</button>
+          <button id="cancelTokenBtn" class="btn btn-ghost" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="newTaskDialog" class="dialog">
+      <form method="dialog" id="newTaskForm" class="dialog-card">
+        <h2>Start New Task</h2>
+        <label class="field">
+          <span>Prompt</span>
+          <textarea
+            id="newPromptInput"
+            class="input"
+            rows="4"
+            placeholder="Describe what Antigravity should do…"
+            required
+          ></textarea>
+        </label>
+        <label class="field">
+          <span>Title (optional)</span>
+          <input id="newTitleInput" class="input" type="text" placeholder="Optional title" />
+        </label>
+        <label class="field">
+          <span>Model (optional)</span>
+          <select id="newModelInput" class="input">
+            <option value="">Server default</option>
+            <option value="flash_lite">flash_lite</option>
+            <option value="flash">flash</option>
+            <option value="pro">pro</option>
+          </select>
+        </label>
+        <div class="dialog-actions">
+          <button id="cancelNewTaskBtn" class="btn btn-ghost" type="button">Cancel</button>
+          <button id="createTaskBtn" class="btn btn-primary" type="submit">Start Task</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="artifactDialog" class="dialog">
+      <div class="dialog-card dialog-wide">
+        <div class="dialog-head">
+          <h2 id="artifactName">Artifact</h2>
+          <button id="closeArtifactBtn" class="btn btn-ghost" type="button">Close</button>
+        </div>
+        <pre id="artifactBody" class="artifact-pre"></pre>
+      </div>
+    </dialog>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
